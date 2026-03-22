@@ -1,0 +1,319 @@
+[8:28 PM, 3/21/2026] Esme: <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para ti 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+}
+
+/* INICIO */
+#startScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #ffccd5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+#startBtn {
+  font-size: 24px;
+  padding: 15px 25px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  animation: pulse 1s infinite;
+}
+
+/* ESCENA */
+#scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: url('./parque.png') no-rep…
+[8:30 PM, 3/21/2026] Esme: <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para ti 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+}
+
+#startScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #ffccd5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+#startBtn {
+  font-size: 24px;
+  padding: 15px 25px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  animation: pulse 1s infinite;
+}
+
+#scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: url('./parque.png') no-repeat center/cover;
+  display: none;
+}
+
+#topText {
+  position: absolute;
+  top: 30px;
+  width: 100%;
+  text-align: center;
+  font-size: 28px;
+  color: #ff4d6d;
+  text-shadow: 2px 2px #000;
+}
+
+.character {
+  position: absolute;
+  bottom: 80px;
+  width: 140px;
+  image-rendering: pixelated;
+  transition: all 3s linear;
+}
+
+#girl { left: 5%; }
+#boy { right: 5%; }
+
+#kiss {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  display: none;
+}
+
+#letter {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 220px;
+  height: 150px;
+  background: #ffc2d1;
+  border: 4px solid #ff8fab;
+  text-align: center;
+  padding-top: 50px;
+  transition: 0.5s;
+  border-radius: 10px;
+}
+
+#letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 70px solid #ff8fab;
+}
+
+#heartBtn {
+  font-size: 34px;
+  margin-top: -25px;
+  cursor: pointer;
+  animation: pulse 1s infinite;
+}
+
+#reopenBtn {
+  position: absolute;
+  bottom: 120px;
+  left: 60%;
+  font-size: 26px;
+  display: none;
+  cursor: pointer;
+  animation: pulse 1s infinite;
+}
+
+#openLetter {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 420px;
+  height: 380px;
+  background: #ffd6e0;
+  border: 4px solid #ff8fab;
+  padding: 25px;
+  text-align: center;
+  transition: 0.5s;
+  border-radius: 10px;
+  overflow-y: auto;
+}
+
+#closeBtn {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#text {
+  white-space: pre-line;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+img {
+  image-rendering: pixelated;
+}
+
+@media (max-width: 600px) {
+  .character { width: 100px; }
+  #kiss { width: 200px; }
+  #topText { font-size: 20px; }
+  #openLetter { width: 90%; height: 60%; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+  <h2>💖 Tengo algo para ti 💖</h2>
+  <button id="startBtn">Tocar para comenzar</button>
+</div>
+
+<div id="scene">
+
+  <div id="topText">Mi amor bello…</div>
+
+  <img id="girl" class="character" src="./girl.png">
+  <img id="boy" class="character" src="./boy.png">
+
+  <img id="kiss" src="./kiss.png">
+
+  <div id="letter">
+    <div id="heartBtn">💗</div>
+    <p>Click para abrir</p>
+  </div>
+
+  <div id="reopenBtn">💌</div>
+
+  <div id="openLetter">
+    <div id="closeBtn">❌</div>
+    <h3>Para ti 💖</h3>
+    <p id="text"></p>
+  </div>
+
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const message = `Hoy cumplimos un mes más, cualquiera pensaria que cada vez seria más 
+dificil encontrar palabras para expresarte mi amor, pero no, cada vez hay más.
+Tal vez me cuesta un tanto expresarlas, pero creeme, mi amor por ti crece cada día más.
+7 meses suena a tan poco cuando me imagino la vida entera que quiero vivir a tu lado, pero
+es un comienzo.
+Pero bueno, no me alargare más. 
+Te amo con cada parte de mi y te agradezco por cada momento, cada palabra, cada detalle;
+te agradezco por todo. 
+Te amo, amor de mi vida 💕`;
+
+let i = 0;
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 90);
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("scene").style.display = "block";
+  document.getElementById("bgMusic").play();
+  iniciarAnimacion();
+};
+
+function iniciarAnimacion() {
+
+  setTimeout(() => {
+    document.getElementById("topText").innerText = "gracias por estar un mes más a mi lado…";
+  }, 3000);
+
+  setTimeout(() => {
+    document.getElementById("girl").style.left = "calc(50% - 120px)";
+    document.getElementById("boy").style.right = "calc(50% - 120px)";
+  }, 1500);
+
+  setTimeout(() => {
+    document.getElementById("girl").style.display = "none";
+    document.getElementById("boy").style.display = "none";
+    document.getElementById("kiss").style.display = "block";
+    document.getElementById("topText").innerText = "Te amo <3";
+  }, 6000);
+
+  setTimeout(() => {
+    document.getElementById("letter").style.transform = "translateX(-50%) scale(1)";
+  }, 9000);
+}
+
+document.getElementById("heartBtn").onclick = () => {
+  document.getElementById("letter").style.transform = "translateX(-50%) scale(0)";
+  document.getElementById("openLetter").style.transform = "translateX(-50%) scale(1)";
+  document.getElementById("text").innerHTML = "";
+  i = 0;
+  typeWriter();
+};
+
+document.getElementById("closeBtn").onclick = () => {
+  document.getElementById("openLetter").style.transform = "translateX(-50%) scale(0)";
+  document.getElementById("reopenBtn").style.display = "block";
+};
+
+document.getElementById("reopenBtn").onclick = () => {
+  document.getElementById("openLetter").style.transform = "translateX(-50%) scale(1)";
+};
+
+</script>
+
+</body>
+</html>
